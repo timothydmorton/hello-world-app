@@ -128,24 +128,24 @@ LOG_CLIENT_IP=false  # Gate client IP logging for PII compliance
 LOG_HEALTH_PATHS=/,/health,/healthz  # Paths to downgrade to DEBUG
 ```
 
-#### 1.2 Request Correlation
-- [ ] Add `asgi-correlation-id` middleware to FastAPI app
-- [ ] Configure correlation ID generation and propagation
-- [ ] Add request ID to all log events automatically
-- [ ] Test correlation ID propagation across async boundaries
+#### 1.2 Request Correlation ✅ **COMPLETED**
+- [x] Add `asgi-correlation-id` middleware to FastAPI app
+- [x] Configure correlation ID generation and propagation
+- [x] Add request ID to all log events automatically
+- [x] Test correlation ID propagation across async boundaries
 
 **Acceptance Criteria:**
-- [ ] Every request gets a unique correlation ID
-- [ ] Correlation ID appears in all log events for that request
-- [ ] Correlation ID works across async function calls
-- [ ] Correlation ID is returned in response headers (optional)
+- [x] Every request gets a unique correlation ID
+- [x] Correlation ID appears in all log events for that request
+- [x] Correlation ID works across async function calls
+- [x] Correlation ID is returned in response headers (optional)
 
 **Unit Tests:**
-- [ ] `test_correlation_id_generation()` - Test unique correlation ID per request
-- [ ] `test_correlation_id_in_logs()` - Test correlation ID appears in all log events
-- [ ] `test_correlation_id_async_propagation()` - Test correlation ID works across async calls
-- [ ] `test_correlation_id_response_header()` - Test correlation ID in response headers
-- [ ] `test_correlation_id_uniqueness()` - Test correlation IDs are unique across requests
+- [x] `test_correlation_id_generation()` - Test unique correlation ID per request
+- [x] `test_correlation_id_in_logs()` - Test correlation ID appears in all log events
+- [x] `test_correlation_id_async_propagation()` - Test correlation ID works across async calls
+- [x] `test_correlation_id_response_header()` - Test correlation ID in response headers
+- [x] `test_correlation_id_uniqueness()` - Test correlation IDs are unique across requests
 
 #### 1.3 Basic Logging Integration
 - [ ] Replace print statements with structured logging
@@ -349,11 +349,12 @@ LOG_REDACTION_ENABLED=true        # Enable PII redaction (default: true)
 ### Phase 1 MVP (Ship this first)
 - [x] structlog configured (pretty vs JSON based on DEBUG or LOG_FORMAT) ✅ **1.1 COMPLETE**
 - [x] stdlib/uvicorn bridged into structlog (no mixed formats) ✅ **1.1 COMPLETE**
-- [ ] asgi-correlation-id middleware; request_id included in every event
+- [x] asgi-correlation-id middleware; request_id included in every event ✅ **1.2 COMPLETE**
 - [ ] redaction processor enabled by default
 - [x] lifespan logs for startup/shutdown & config summary ✅ **1.1 COMPLETE**
 - [ ] (Optionally) custom access middleware and disable Uvicorn access logs
 - [x] **Phase 1.1 tests passing** (6/6 configuration tests) ✅ **1.1 COMPLETE**
+- [x] **Phase 1.2 tests passing** (5/5 correlation tests) ✅ **1.2 COMPLETE**
 
 ### Phase 2 (Soon after)
 - [ ] outgoing request correlation (httpx helper)
@@ -421,7 +422,7 @@ Use this as your issue tracker punch list:
 ### Phase 1 MVP (Ship this first)
 1. [x] **structlog configured** (pretty vs JSON based on DEBUG or LOG_FORMAT) ✅ **COMPLETE**
 2. [x] **stdlib/uvicorn bridged into structlog** (no mixed formats) ✅ **COMPLETE**
-3. [ ] **asgi-correlation-id middleware**; request_id included in every event
+3. [x] **asgi-correlation-id middleware**; request_id included in every event ✅ **COMPLETE**
 4. [ ] **redaction processor enabled by default**
 5. [x] **lifespan logs** for startup/shutdown & config summary ✅ **COMPLETE**
 6. [ ] **(Optionally) custom access middleware** and disable Uvicorn access logs

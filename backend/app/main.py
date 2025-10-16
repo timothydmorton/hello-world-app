@@ -76,6 +76,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         lifespan=lifespan,
     )
 
+    # Add correlation ID middleware (must be first)
+    from asgi_correlation_id import CorrelationIdMiddleware
+
+    app.add_middleware(
+        CorrelationIdMiddleware,
+        header_name="X-Request-ID",
+        update_request_header=True,
+    )
+
     # Add CORS middleware
     from fastapi.middleware.cors import CORSMiddleware
 

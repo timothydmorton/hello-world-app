@@ -23,6 +23,7 @@ def configure_logging(settings: Settings) -> None:
     # Configure structlog processors
     processors = [
         structlog.contextvars.merge_contextvars,
+        _add_correlation_id,
         structlog.processors.add_log_level,
         structlog.processors.TimeStamper(fmt="ISO", utc=True),
         structlog.processors.StackInfoRenderer(),
@@ -47,6 +48,20 @@ def configure_logging(settings: Settings) -> None:
 
     # Configure stdlib logging to bridge to structlog
     _configure_stdlib_logging(settings)
+
+
+def _add_correlation_id(
+    _logger: Any, _method_name: str, event_dict: dict[str, Any]
+) -> dict[str, Any]:
+    """Add correlation ID to all log events."""
+    import structlog.contextvars
+
+    # Get correlation ID from context variables
+    correlation_id = structlog.contextvars.get_contextvars().get("correlation_id")
+    if correlation_id:
+        event_dict["request_id"] = correlation_id
+
+    return event_dict
 
 
 def _add_service_metadata(
@@ -76,6 +91,7 @@ def _configure_stdlib_logging(settings: Settings) -> None:
             structlog.processors.StackInfoRenderer(),
             structlog.processors.format_exc_info,
             structlog.processors.UnicodeDecoder(),
+            _add_correlation_id,
             _add_service_metadata,
         ],
     )
