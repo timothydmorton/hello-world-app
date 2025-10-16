@@ -92,7 +92,7 @@ CORS_ORIGINS=http://localhost:3000
   cd backend && source .venv/bin/activate
   ruff check .          # Check for linting issues
   ruff format .         # Format code
-  pytest               # Run tests
+  pytest tests/         # Run tests
   ```
 
 ### Frontend Tools
@@ -101,12 +101,17 @@ CORS_ORIGINS=http://localhost:3000
   cd frontend
   npm run lint          # Check for linting issues
   npm run format        # Format code
-  npm test             # Run tests
+  npm test             # Run tests (when test script is configured)
   ```
+
+### Test Structure
+- **Backend tests**: Located in `backend/tests/` with shared fixtures in `conftest.py`
+- **Frontend tests**: Located in `frontend/__tests__/` following Next.js conventions
+- **Test commands**: Use `pytest tests/` for backend, `npm test` for frontend
 
 ## Development Workflow
 
-1. Start backend server: `cd backend && source .venv/bin/activate && uvicorn main:app --reload --port 8000`
+1. Start backend server: `cd backend && source .venv/bin/activate && uvicorn app.main:app --reload --port 8000`
 2. Start frontend server: `cd frontend && npm run dev` (runs on port 3000)
 3. Visit `http://localhost:3000` to view the application
 
@@ -114,29 +119,27 @@ CORS_ORIGINS=http://localhost:3000
 
 ```
 hello-world-app/
-├── backend/          # FastAPI application
-├── frontend/         # Next.js application
-├── overall-plan.md   # Development plan
-└── README.md         # This file
+├── backend/                # FastAPI application
+│   ├── app/               # FastAPI source code
+│   │   ├── __init__.py
+│   │   └── main.py        # FastAPI application
+│   ├── tests/             # All backend tests
+│   │   ├── __init__.py
+│   │   ├── conftest.py    # pytest fixtures
+│   │   └── test_api.py    # API tests
+│   ├── .env               # Environment variables
+│   └── .venv/             # Python virtual environment
+├── frontend/              # Next.js application
+│   ├── src/               # Next.js source code
+│   ├── __tests__/         # All frontend tests
+│   │   ├── page.test.tsx  # Page component tests
+│   │   └── utils.test.ts  # Utility function tests
+│   └── node_modules/      # Node.js dependencies
+├── overall-plan.md        # Development plan
+└── README.md              # This file
 ```
 
 ## Getting Started
 
 1. Clone this repository
 2. Follow the environment setup instructions above
-3. Execute the development plan in [overall-plan.md](./overall-plan.md)
-4. Start building your web app!
-
-## Development Plan
-
-This project follows a structured development plan outlined in [overall-plan.md](./overall-plan.md). The plan includes:
-
-- **Step 1**: Repo & Tooling Setup (linting, formatting, testing)
-- **Step 2**: FastAPI Backend Skeleton
-- **Step 3**: Configuration Management (.env setup)
-- **Step 4**: Database Milestone (SQLite + Alembic)
-- **Step 5**: Frontend Implementation
-- **Step 6**: Integration & Testing
-- **Step 7**: Documentation
-
-Follow the plan step-by-step for the best development experience.
