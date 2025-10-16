@@ -20,45 +20,42 @@ Build a full-stack web application using Next.js (frontend) and FastAPI (backend
   - **Frontend**: ESLint, Prettier
 - Add one tiny backend test (hits `/api/hello`) and run it to verify tooling works
 
-### 2. Backend Skeleton
+### 2. Backend Skeleton & Configuration
 - Initialize FastAPI application with async support
 - Create a single GET route `/api/hello`
-- Enable CORS for `http://localhost:3000`
+- **Implement environment variable loading with `python-dotenv` from day one**
+- **Add configuration validation and error handling**
+- **Enable CORS using environment variables** (e.g., `CORS_ORIGINS=http://localhost:3000`)
+- **Document required environment variables in code comments**
 - **Decide sync vs async now** (async recommended for future Postgres scalability)
-- Test basic API functionality
+- Test basic API functionality with environment-driven configuration
 
-### 3. Configuration Management
-- Update FastAPI app to read config from environment variables from day one
-- Implement environment variable loading with `python-dotenv`
-- Add configuration validation and error handling
-- Document required environment variables in code comments
+### 3. Database Milestone (Grouped & Ordered)
 
-### 4. Database Milestone (Grouped & Ordered)
-
-#### 4a. Connectivity & Model
+#### 3a. Connectivity & Model
 - Choose SQLite URL and configure async SQLAlchemy connection
 - Set PRAGMAs: foreign keys ON, WAL mode, busy timeout
 - Define minimal async model (e.g., `Visit` with id, timestamp, count)
 - Set up async session management
 
-#### 4b. First Schema
+#### 3b. First Schema
 - Create tables using `Base.metadata.create_all()` to verify the plumbing
 - Test database connectivity and basic model operations
 - Confirm async database operations work correctly
 
-#### 4c. Migrations On
+#### 3c. Migrations On
 - Initialize Alembic in `backend/` directory
 - Generate baseline migration (either "stamp" current schema or recreate via migration)
 - Ensure `alembic upgrade head` runs cleanly
 - **Rationale**: Prove connectivity first, then lock in migration history for future Postgres migration
 
-### 5. Frontend Implementation
+### 4. Frontend Implementation
 - Build Next.js page that fetches from `/api/hello`
 - Display API message with proper error handling
 - Add loading states and error boundaries
 - Test frontend-backend communication
 
-### 6. Integration & Testing
+### 5. Integration & Testing
 - Add one database-backed endpoint (e.g., visit counter at `/api/visits`)
 - Update UI to display live data from database
 - Test complete data flow: frontend → API → database → response
@@ -66,7 +63,7 @@ Build a full-stack web application using Next.js (frontend) and FastAPI (backend
 - **Tests**: API unit test + one integration test that exercises the database path
 - Add basic frontend component tests
 
-### 7. Documentation
+### 6. Documentation
 - Create minimal documentation:
   - Root README with setup instructions
   - Backend README with API documentation
