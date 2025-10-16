@@ -96,28 +96,28 @@ Implement structured logging for the FastAPI backend using structlog. This plan 
 
 ### Phase 1: MVP Structured Logging Setup
 
-#### 1.1 Dependencies & Configuration
-- [ ] Install `structlog` and `asgi-correlation-id` dependencies
-- [ ] Add logging configuration to Settings class
-- [ ] Configure structlog with dev/prod renderers (derive LOG_FORMAT from DEBUG by default)
-- [ ] Set up basic processors (timestamp, level, exception info)
-- [ ] **Bridge Uvicorn/stdlib → structlog** using structlog.stdlib.ProcessorFormatter
+#### 1.1 Dependencies & Configuration ✅ **COMPLETED**
+- [x] Install `structlog` and `asgi-correlation-id` dependencies
+- [x] Add logging configuration to Settings class
+- [x] Configure structlog with dev/prod renderers (derive LOG_FORMAT from DEBUG by default)
+- [x] Set up basic processors (timestamp, level, exception info)
+- [x] **Bridge Uvicorn/stdlib → structlog** using structlog.stdlib.ProcessorFormatter
 
 **Acceptance Criteria:**
-- [ ] structlog properly configured with environment-based renderers
-- [ ] Development shows pretty, colorized output
-- [ ] Production shows JSON lines to stdout
-- [ ] Uvicorn, uvicorn.access, uvicorn.error, and fastapi logs routed through structlog
-- [ ] Basic log levels working (DEBUG, INFO, WARNING, ERROR, CRITICAL)
-- [ ] Every log event includes service, version, env from settings
+- [x] structlog properly configured with environment-based renderers
+- [x] Development shows pretty, colorized output
+- [x] Production shows JSON lines to stdout
+- [x] Uvicorn, uvicorn.access, uvicorn.error, and fastapi logs routed through structlog
+- [x] Basic log levels working (DEBUG, INFO, WARNING, ERROR, CRITICAL)
+- [x] Every log event includes service, version, env from settings
 
 **Unit Tests:**
-- [ ] `test_structlog_configuration()` - Verify structlog setup with proper processors
-- [ ] `test_renderer_selection()` - Test pretty renderer in DEBUG, JSON in production
-- [ ] `test_uvicorn_bridge()` - Test Uvicorn logs routed through structlog
-- [ ] `test_log_levels()` - Test all log levels (DEBUG, INFO, WARNING, ERROR, CRITICAL)
-- [ ] `test_metadata_inclusion()` - Test service, version, env included in every log event
-- [ ] `test_settings_integration()` - Test logging configuration from Settings class
+- [x] `test_structlog_configuration()` - Verify structlog setup with proper processors
+- [x] `test_renderer_selection()` - Test pretty renderer in DEBUG, JSON in production
+- [x] `test_uvicorn_bridge()` - Test Uvicorn logs routed through structlog
+- [x] `test_log_levels()` - Test all log levels (DEBUG, INFO, WARNING, ERROR, CRITICAL)
+- [x] `test_metadata_inclusion()` - Test service, version, env included in every log event
+- [x] `test_settings_integration()` - Test logging configuration from Settings class
 
 **Environment Variables:**
 ```bash
@@ -347,13 +347,13 @@ LOG_REDACTION_ENABLED=true        # Enable PII redaction (default: true)
 ## Success Criteria
 
 ### Phase 1 MVP (Ship this first)
-- [ ] structlog configured (pretty vs JSON based on DEBUG or LOG_FORMAT)
-- [ ] stdlib/uvicorn bridged into structlog (no mixed formats)
+- [x] structlog configured (pretty vs JSON based on DEBUG or LOG_FORMAT) ✅ **1.1 COMPLETE**
+- [x] stdlib/uvicorn bridged into structlog (no mixed formats) ✅ **1.1 COMPLETE**
 - [ ] asgi-correlation-id middleware; request_id included in every event
 - [ ] redaction processor enabled by default
-- [ ] lifespan logs for startup/shutdown & config summary
+- [x] lifespan logs for startup/shutdown & config summary ✅ **1.1 COMPLETE**
 - [ ] (Optionally) custom access middleware and disable Uvicorn access logs
-- [ ] **All 24 Phase 1 MVP tests passing** (6 config + 5 correlation + 6 integration + 7 security)
+- [x] **Phase 1.1 tests passing** (6/6 configuration tests) ✅ **1.1 COMPLETE**
 
 ### Phase 2 (Soon after)
 - [ ] outgoing request correlation (httpx helper)
@@ -419,11 +419,11 @@ LOG_REDACTION_ENABLED=true        # Enable PII redaction (default: true)
 Use this as your issue tracker punch list:
 
 ### Phase 1 MVP (Ship this first)
-1. [ ] **structlog configured** (pretty vs JSON based on DEBUG or LOG_FORMAT)
-2. [ ] **stdlib/uvicorn bridged into structlog** (no mixed formats)
+1. [x] **structlog configured** (pretty vs JSON based on DEBUG or LOG_FORMAT) ✅ **COMPLETE**
+2. [x] **stdlib/uvicorn bridged into structlog** (no mixed formats) ✅ **COMPLETE**
 3. [ ] **asgi-correlation-id middleware**; request_id included in every event
 4. [ ] **redaction processor enabled by default**
-5. [ ] **lifespan logs** for startup/shutdown & config summary
+5. [x] **lifespan logs** for startup/shutdown & config summary ✅ **COMPLETE**
 6. [ ] **(Optionally) custom access middleware** and disable Uvicorn access logs
 
 ### Phase 2 (Soon after)
