@@ -162,3 +162,49 @@ class TestSettingsDocumentation:
         assert model_fields["app_name"].description is not None
         assert model_fields["debug"].description is not None
         assert model_fields["database_url"].description is not None
+
+    def test_cors_origins_validation(self):
+        """Test that CORS origins are validated as proper URLs."""
+        # Test valid URLs
+        valid_origins = [
+            "http://localhost:3000",
+            "https://example.com",
+            "http://127.0.0.1:8080",
+            "https://api.example.com"
+        ]
+        
+        for origin in valid_origins:
+            settings = Settings()
+            settings.cors_origins_str = origin
+            cors_origins = settings.cors_origins
+            assert len(cors_origins) == 1
+            assert str(cors_origins[0]) == f"{origin}/"
+        
+        # Test invalid URLs should raise ValidationError
+        invalid_origins = [
+            "not-a-url",
+            "ftp://invalid",
+            "just-text",
+            "http://"
+        ]
+        
+        for invalid_origin in invalid_origins:
+            settings = Settings()
+            with pytest.raises(ValidationError):
+                settings.cors_origins_str = invalid_origin
+                _ = settings.cors_origins
+
+    def test_settings_validation_errors(self):
+        """Test that settings validation provides clear error messages."""
+        # Test invalid CORS origins error message
+        settings = Settings()
+        with pytest.raises(ValidationError) as exc_info:
+            settings.cors_origins_str = "invalid-url"
+            _ = settings.cors_origins
+        
+        error_str = str(exc_info.value)
+        # Should contain information about URL validation
+        assert "url" in error_str.lower() or "parsing" in error_str.lower()
+        
+        # Test that error message is helpful (not just a generic error)
+        assert len(error_str) > 20  # Should be descriptive, not just "ValidationError"
