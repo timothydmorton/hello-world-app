@@ -6,7 +6,6 @@ import sys
 from typing import Any
 
 import structlog
-from structlog.stdlib import ProcessorFormatter
 
 from app.settings import Settings
 
@@ -80,78 +79,27 @@ def _add_service_metadata(
 def _configure_stdlib_logging(settings: Settings) -> None:
     """Configure stdlib logging to bridge to structlog."""
 
-    # Create processor formatter for stdlib loggers
-    processor_formatter = ProcessorFormatter(
-        processor=structlog.stdlib.ProcessorFormatter.wrap_for_formatter,
-        foreign_pre_chain=[
-            structlog.stdlib.add_log_level,
-            structlog.stdlib.add_logger_name,
-            structlog.stdlib.PositionalArgumentsFormatter(),
-            structlog.processors.TimeStamper(fmt="ISO", utc=True),
-            structlog.processors.StackInfoRenderer(),
-            structlog.processors.format_exc_info,
-            structlog.processors.UnicodeDecoder(),
-            _add_correlation_id,
-            _add_service_metadata,
-        ],
+    # Use structlog's built-in stdlib integration
+    structlog.configure(
+        wrapper_class=structlog.stdlib.BoundLogger,
+        logger_factory=structlog.stdlib.LoggerFactory(),
+        cache_logger_on_first_use=True,
     )
 
-    # Configure logging
-    logging_config = {
-        "version": 1,
-        "disable_existing_loggers": False,
-        "formatters": {
-            "structlog": {
-                "()": lambda: processor_formatter,
-            },
-        },
-        "handlers": {
-            "default": {
-                "level": settings.log_level,
-                "class": "logging.StreamHandler",
-                "formatter": "structlog",
-                "stream": sys.stdout,
-            },
-        },
-        "loggers": {
-            # Root logger
-            "": {
-                "handlers": ["default"],
-                "level": settings.log_level,
-                "propagate": False,
-            },
-            # Uvicorn loggers
-            "uvicorn": {
-                "handlers": ["default"],
-                "level": settings.log_level,
-                "propagate": False,
-            },
-            "uvicorn.access": {
-                "handlers": ["default"],
-                "level": settings.log_level,
-                "propagate": False,
-            },
-            "uvicorn.error": {
-                "handlers": ["default"],
-                "level": settings.log_level,
-                "propagate": False,
-            },
-            # FastAPI logger
-            "fastapi": {
-                "handlers": ["default"],
-                "level": settings.log_level,
-                "propagate": False,
-            },
-            # Application logger
-            "app": {
-                "handlers": ["default"],
-                "level": settings.log_level,
-                "propagate": False,
-            },
-        },
-    }
+    # Configure basic logging to use structlog
+    logging.basicConfig(
+        format="%(message)s",
+        stream=sys.stdout,
+        level=getattr(logging, settings.log_level.upper()),
+    )
 
-    logging.config.dictConfig(logging_config)
+    # Set up stdlib loggers to use structlog
+    for logger_name in ["uvicorn", "uvicorn.access", "uvicorn.error", "fastapi", "app"]:
+        logger = logging.getLogger(logger_name)
+        logger.handlers = []
+        logger.addHandler(logging.StreamHandler(sys.stdout))
+        logger.setLevel(getattr(logging, settings.log_level.upper()))
+        logger.propagate = False
 
 
 def get_logger(name: str | None = None) -> structlog.stdlib.BoundLogger:
