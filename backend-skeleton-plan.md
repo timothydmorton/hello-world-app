@@ -102,23 +102,34 @@ Complete Step 2 of the overall plan: Backend Skeleton & Configuration. This invo
 
 **Note:** App metadata and lifespan functionality was implemented as part of Step 2.1. All functionality is working and tested.
 
-### 2.4 Code Quality (Early)
-- [ ] Add Ruff configuration in `pyproject.toml`
-- [ ] Configure lint, format, and import sorting
-- [ ] Add pytest configuration
-- [ ] (Optional) Add pre-commit hooks for Ruff + pytest
+### 2.4 Code Quality (Repo-Level Configuration)
+- [ ] Create `pyproject.toml` with Ruff configuration
+- [ ] Configure Ruff for linting, formatting, and import sorting
+- [ ] Add pytest configuration to `pyproject.toml`
+- [ ] Install and configure pre-commit hooks
+- [ ] Add pre-commit configuration file (`.pre-commit-config.yaml`)
+- [ ] Configure git hooks to run on commit
 
 **Acceptance Criteria:**
-- [ ] Ruff configured for consistent code style
-- [ ] Import sorting and formatting automated
-- [ ] Pytest ready for testing
-- [ ] Immediate feedback loop established
+- [ ] `pyproject.toml` contains complete Ruff configuration
+- [ ] Pre-commit hooks installed and working
+- [ ] Code quality checks run automatically on git commit
+- [ ] Ruff can be run manually with `ruff check` and `ruff format`
+- [ ] Import sorting configured and working
+- [ ] Pytest configuration in `pyproject.toml`
 
-**Unit Tests Required:**
-- [ ] `test_ruff_linting_passes()` - All code passes Ruff linting
-- [ ] `test_ruff_formatting_applied()` - Code formatting is consistent
-- [ ] `test_import_sorting_applied()` - Imports are properly sorted
-- [ ] `test_pytest_configuration()` - Pytest runs with proper configuration
+**Implementation Approach:**
+- **Configuration-based**: Use `pyproject.toml` for tool configuration
+- **Git hooks**: Use pre-commit for automatic quality checks
+- **Manual commands**: Provide CLI commands for developers
+- **No unit tests**: Quality checks are infrastructure, not application logic
+
+**Rationale:**
+- **Separation of concerns**: Code quality is infrastructure, not business logic
+- **Developer experience**: Immediate feedback on commit, not just in CI
+- **Consistency**: Same tools and rules for all developers
+- **Automation**: Prevents bad code from entering the repository
+- **Maintainability**: Configuration is version-controlled and shared
 
 ### 2.5 Tests (Minimal, Focused) ✅ **COMPLETED** (as part of 2.1)
 - [x] Settings validation test (valid/invalid env with monkeypatch)
@@ -188,7 +199,9 @@ CORS_ALLOW_HEADERS=*
 
 ### Essential Unit Test Suite (14 tests)
 
-**Note:** The current implementation has 22 tests, which is more comprehensive than necessary for a backend skeleton. The following represents the **minimum essential tests** needed to verify core functionality.
+**Note:** The current implementation has 24 tests, which is more comprehensive than necessary for a backend skeleton. The following represents the **minimum essential tests** needed to verify core functionality.
+
+**Code Quality Note:** Code quality checks (linting, formatting, import sorting) are implemented via repo-level configuration and git hooks, not unit tests. This is the proper approach for infrastructure concerns.
 
 #### Core Settings Tests (5 tests)
 - `test_settings_valid_defaults()` - Settings loads with default values
@@ -226,10 +239,8 @@ pytest tests/ -v
 
 # Run specific test categories
 pytest tests/test_settings.py -v
-pytest tests/test_cors.py -v
-pytest tests/test_app.py -v
-pytest tests/test_quality.py -v
-pytest tests/test_integration.py -v
+pytest tests/test_app_factory.py -v
+pytest tests/test_api.py -v
 
 # Run with coverage
 pytest tests/ --cov=app --cov-report=html
@@ -238,6 +249,27 @@ pytest tests/ --cov=app --cov-report=html
 pytest tests/ -k "settings" -v
 pytest tests/ -k "cors" -v
 pytest tests/ -k "lifespan" -v
+```
+
+### Code Quality Commands
+```bash
+# Linting and formatting (via Ruff)
+ruff check .                    # Check for linting issues
+ruff format .                   # Format code
+ruff check --fix .              # Auto-fix linting issues
+
+# Import sorting
+ruff check --select I .         # Check import order
+ruff check --select I --fix .   # Fix import order
+
+# Pre-commit hooks
+pre-commit install              # Install git hooks
+pre-commit run --all-files      # Run all hooks on all files
+pre-commit run                  # Run hooks on staged files
+
+# Manual quality checks
+ruff check tests/               # Check test files
+ruff format tests/              # Format test files
 ```
 
 ## Implementation Notes
@@ -276,7 +308,7 @@ The step is complete when:
 - [x] **CORS configured safely**
 - [x] **Settings validated with Pydantic**
 - [x] **Lifespan context validates configuration**
-- [ ] **Code quality tools (Ruff) configured and passing**
+- [ ] **Code quality tools (Ruff) configured with git hooks**
 - [x] **Documentation is complete and tested**
 - [x] **No regressions in existing functionality**
 
