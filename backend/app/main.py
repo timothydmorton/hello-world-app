@@ -5,6 +5,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
+from .logging import configure_logging, get_logger
 from .settings import Settings, get_settings
 
 # Application version - derived from code, not environment
@@ -30,19 +31,29 @@ async def lifespan(_app: FastAPI) -> AsyncGenerator[None, None]:
     # Startup
     settings = get_settings()
 
+    # Configure logging first
+    configure_logging(settings)
+    logger = get_logger(__name__)
+
     # Validate critical configuration
     if not settings.debug and not settings.cors_origins:
         raise ValueError("CORS origins must be configured in production (DEBUG=False)")
 
-    # Log configuration (in a real app, you'd use proper logging)
-    print(f"Starting {settings.app_name} v{__version__}")
-    print(f"Debug mode: {settings.debug}")
-    print(f"CORS origins: {[str(origin) for origin in settings.cors_origins]}")
+    # Log startup configuration
+    logger.info(
+        "Application starting",
+        app_name=settings.app_name,
+        version=__version__,
+        debug=settings.debug,
+        cors_origins=[str(origin) for origin in settings.cors_origins],
+        log_level=settings.log_level,
+        log_format=settings.effective_log_format,
+    )
 
     yield
 
     # Shutdown
-    print(f"Shutting down {settings.app_name}")
+    logger.info("Application shutting down", app_name=settings.app_name)
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:

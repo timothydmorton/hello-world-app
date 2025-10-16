@@ -55,6 +55,24 @@ class Settings(BaseSettings):
     )
     debug: bool = Field(default=False, description="Enable debug mode for development.")
 
+    # Logging Configuration
+    log_level: str = Field(
+        default="INFO",
+        description="Logging level (DEBUG, INFO, WARNING, ERROR, CRITICAL).",
+    )
+    log_format: str = Field(
+        default="auto",
+        description="Log format: 'auto' (derived from DEBUG), 'json', or 'pretty'.",
+    )
+    log_client_ip: bool = Field(
+        default=False,
+        description="Whether to log client IP addresses (PII compliance consideration).",
+    )
+    log_health_paths: str = Field(
+        default="/,/health,/healthz",
+        description="Comma-separated list of health check paths to log at DEBUG level.",
+    )
+
     @computed_field
     @property
     def cors_origins(self) -> list[HttpUrl]:
@@ -67,6 +85,26 @@ class Settings(BaseSettings):
                 if origin.strip()
             ]
             return [HttpUrl(origin) for origin in origins]
+        return []
+
+    @computed_field
+    @property
+    def effective_log_format(self) -> str:
+        """Determine effective log format based on LOG_FORMAT and DEBUG settings."""
+        if self.log_format == "auto":
+            return "pretty" if self.debug else "json"
+        return self.log_format
+
+    @computed_field
+    @property
+    def health_paths_list(self) -> list[str]:
+        """Parse comma-separated health check paths."""
+        if isinstance(self.log_health_paths, str):
+            return [
+                path.strip()
+                for path in self.log_health_paths.split(",")
+                if path.strip()
+            ]
         return []
 
 
