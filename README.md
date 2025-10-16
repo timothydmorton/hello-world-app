@@ -95,6 +95,39 @@ CORS_ORIGINS=http://localhost:3000
   pytest tests/         # Run tests
   ```
 
+#### **IMPORTANT: Ruff Linting Requirements**
+All code must pass Ruff linter with zero errors or warnings. The project uses pre-commit hooks that run automatically on commit.
+
+**Key Linting Rules:**
+- Use `[*list, item]` instead of `list + [item]` for list concatenation (RUF005)
+- Prefix unused function arguments with underscore (ARG001) - e.g., `_logger`, `_method_name`
+- Combine nested if statements using `and` operator (SIM102)
+- Use double quotes for strings (flake8-quotes)
+- Follow proper import ordering (isort)
+- Use proper indentation (4 spaces)
+- Remove trailing whitespace
+
+**Manual Linting Commands:**
+```bash
+# Check for linting issues
+ruff check .
+
+# Auto-fix linting issues
+ruff check --fix .
+
+# Format code
+ruff format .
+
+# Check import order
+ruff check --select I .
+
+# Fix import order
+ruff check --select I --fix .
+```
+
+**Pre-commit Hooks:**
+All commits automatically run Ruff linting, formatting, and various quality checks. **Never commit code that fails Ruff checks.**
+
 ### Frontend Tools
 - **ESLint & Prettier**: Linting and formatting for TypeScript/React
   ```bash
