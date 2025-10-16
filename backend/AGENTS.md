@@ -540,7 +540,7 @@ The project uses pre-commit hooks that run:
 2. **Run tests frequently**: `pytest tests/ -v`
 3. **Check linting**: `ruff check .`
 4. **Format code**: `ruff format .`
-5. **Commit frequently** with descriptive messages
+5. **Stage changes for user review** - AI agents should prepare changes but not commit
 
 ### 3. Before Committing
 
@@ -548,7 +548,7 @@ The project uses pre-commit hooks that run:
 2. **Check linting**: `ruff check .`
 3. **Format code**: `ruff format .`
 4. **Review changes**: `git diff`
-5. **Commit with proper message**
+5. **Let the user commit** - AI agents should not commit changes unless explicitly requested
 
 ## Common Patterns
 
@@ -632,6 +632,24 @@ pytest tests/ -v --tb=short  # Run with short traceback
 4. **Run linting** to identify issues
 5. **Check pre-commit hook output** for guidance
 
+## AI Agent Workflow Guidelines
+
+### Code Quality Workflow
+1. **Run pre-commit checks** during development to ensure code quality
+2. **Fix linting issues** automatically when possible
+3. **Stage changes** for user review but do not commit
+4. **Let the user control** when and how to commit changes
+5. **Only commit** when explicitly requested by the user
+
+### Pre-commit Check Commands
+```bash
+# Run these during development to ensure quality
+ruff check .          # Check for linting issues
+ruff check --fix .    # Auto-fix issues when possible
+ruff format .         # Format code
+pytest tests/ -v      # Run tests to ensure functionality
+```
+
 ## Best Practices Summary
 
 1. **Always use type hints** for all functions
@@ -643,6 +661,6 @@ pytest tests/ -v --tb=short  # Run with short traceback
 7. **Handle errors gracefully** with proper logging
 8. **Use dependency injection** for services
 9. **Document all public functions** with docstrings
-10. **Commit frequently** with descriptive messages
+10. **Let the user control commits** - prepare changes but don't commit unless asked
 
 Remember: **Code quality is not optional. Every line of code should meet these standards.**
