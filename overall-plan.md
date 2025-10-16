@@ -28,12 +28,10 @@ Build a full-stack web application using Next.js (frontend) and FastAPI (backend
 - Test basic API functionality
 
 ### 3. Configuration Management
-- Add `.env` file for configuration:
-  - `DATABASE_URL` (SQLite file path)
-  - `CORS_ORIGINS` (allowed frontend URLs)
-  - `PORT` (API server port)
 - Update FastAPI app to read config from environment variables from day one
-- Document required environment variables
+- Implement environment variable loading with `python-dotenv`
+- Add configuration validation and error handling
+- Document required environment variables in code comments
 
 ### 4. Database Milestone (Grouped & Ordered)
 
